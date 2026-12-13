@@ -18,6 +18,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 RUN curl -fsSL -o /tmp/chrome.zip \
         "https://storage.googleapis.com/chrome-for-testing-public/${CHROME_VERSION}/linux64/chrome-linux64.zip" \
     && unzip -q /tmp/chrome.zip -d /opt \
+    && rm -f /tmp/chrome.zip \
+    && find /opt/chrome-linux64/locales -type f ! -name 'en-US.pak' -delete \
     && ln -sf /opt/chrome-linux64/chrome /usr/local/bin/chrome \
     && curl -fsSL -o /tmp/chromedriver.zip \
         "https://storage.googleapis.com/chrome-for-testing-public/${CHROME_VERSION}/linux64/chromedriver-linux64.zip" \
